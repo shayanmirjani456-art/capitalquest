@@ -1,0 +1,20 @@
+{
+  "name": "capitalquest-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless test harness for the CapitalQuest single-file app (jsdom + Playwright).",
+  "scripts": {
+    "parse": "python3 parse_check.py",
+    "word": "node word_test.js",
+    "async": "node async_err.js",
+    "first-stop": "node pw_firststop2.js",
+    "deck": "node pw_deck.js",
+    "room": "node pw_room.js",
+    "shots": "node pw_shots.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.53",
+    "jsdom": "^24.0.0",
+    "playwright": "^1.44.0"
+  }
+}

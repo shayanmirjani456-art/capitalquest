@@ -1,0 +1,184 @@
+/* ==========================================================================
+   NEO ATLAS — experimental skin (additive layer, no layout regressions)
+   ========================================================================== */
+html body{
+  --neo-cyan:#22d3ee; --neo-teal:#2dd4bf; --neo-amber:#fbbf24; --neo-rose:#fb7185;
+  --neo-ink:#f2f7ff; --neo-dim:#9fb2cf;
+  --neo-hair:color-mix(in srgb, var(--indigo) 26%, transparent);
+  --neo-glass:linear-gradient(158deg, color-mix(in srgb, var(--indigo) 12%, rgba(255,255,255,.045)), rgba(9,17,32,.55) 58%, rgba(9,17,32,.72));
+  --neo-elev:0 30px 70px -42px rgba(2,8,23,.95), 0 2px 0 0 rgba(255,255,255,.05) inset;
+  --neo-radius:22px;
+}
+html[data-theme="light"] body{
+  --neo-ink:#0b1b2e; --neo-dim:#4d637f;
+  --neo-glass:linear-gradient(158deg, rgba(255,255,255,.92), rgba(244,249,255,.82));
+  --neo-elev:0 26px 60px -40px rgba(31,64,110,.5), 0 1px 0 0 rgba(255,255,255,.9) inset;
+}
+
+/* ---------- atmosphere ---------- */
+html body::before{
+  content:""; position:fixed; inset:-12vh -8vw; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(58% 46% at 8% -6%, color-mix(in srgb, var(--neo-cyan) 22%, transparent), transparent 68%),
+    radial-gradient(52% 44% at 96% 2%, color-mix(in srgb, var(--indigo) 34%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 50% 108%, color-mix(in srgb, var(--neo-teal) 15%, transparent), transparent 72%);
+  filter:saturate(1.15);
+  animation:neo-drift 26s ease-in-out infinite alternate;
+}
+html body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    linear-gradient(to right, rgba(120,180,255,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120,180,255,.055) 1px, transparent 1px);
+  background-size:56px 56px, 56px 56px;
+  mask-image:radial-gradient(72% 62% at 50% 22%, #000 12%, transparent 78%);
+  -webkit-mask-image:radial-gradient(72% 62% at 50% 22%, #000 12%, transparent 78%);
+}
+@keyframes neo-drift{ from{transform:translate3d(-1.4%,-1%,0) scale(1.02)} to{transform:translate3d(1.6%,1.2%,0) scale(1.06)} }
+.shell,.cq-game-root{position:relative; z-index:1}
+
+/* ---------- typography ---------- */
+html body h1, html body h2, html body h3,
+html body .cq-room-hero h1, html body .cq-room-section-title h2{
+  letter-spacing:-.018em; text-wrap:balance;
+}
+html[dir="rtl"] body h1, html[dir="rtl"] body h2, html[dir="rtl"] body h3{letter-spacing:0}
+html body .cq-room-kicker, html body .sec-title, html body .pill,
+html body .cq-room-section-title > div > span, html body .eyebrow{
+  letter-spacing:.12em; text-transform:uppercase; font-weight:700;
+}
+
+/* ---------- surfaces ---------- */
+html body .card, html body .topbar, html body .stage-head, html body .quiz,
+html body .sidebar>.card, html body .panel>.card, html body .profile,
+html body .cq-room-topbar, html body .cq-room-game-card, html body .cq-room-featured,
+html body .cq-room-card, html body .ac-shell, html body .cq-pulse-card{
+  border-radius:var(--neo-radius) !important;
+  border:1px solid var(--neo-hair) !important;
+  background:var(--neo-glass) !important;
+  box-shadow:var(--neo-elev) !important;
+  backdrop-filter:blur(18px) saturate(1.12);
+  -webkit-backdrop-filter:blur(18px) saturate(1.12);
+}
+html body .cq-room-topbar{border-radius:0 0 20px 20px !important; border-top:0 !important}
+html body .sidebar>.card, html body .panel>.card{border-radius:20px !important}
+
+/* gradient hairline ring for the big cards */
+html body .cq-room-game-card, html body .cq-room-featured{position:relative; isolation:isolate; overflow:hidden}
+html body .cq-room-game-card::after, html body .cq-room-featured::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2;
+  background:linear-gradient(140deg, color-mix(in srgb, var(--neo-cyan) 42%, transparent), transparent 34%, transparent 66%, color-mix(in srgb, var(--indigo) 46%, transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite:exclude; padding:1px; opacity:.55; transition:opacity .3s;
+}
+html body .cq-room-game-card:hover::after, html body .cq-room-featured:hover::after{opacity:1}
+
+/* ---------- interactive polish ---------- */
+html body .cq-room-game-card, html body .cq-room-card, html body .cq-adventure-card,
+html body .card, html body .cq-room-featured{
+  transition:transform .38s cubic-bezier(.16,1,.3,1), box-shadow .38s cubic-bezier(.16,1,.3,1), border-color .3s;
+  will-change:transform;
+}
+html body .cq-room-game-card:hover, html body .cq-room-card:hover, html body .cq-adventure-card:hover, html body .card:hover{
+  transform:translateY(-6px) scale(1.008);
+  box-shadow:0 40px 80px -40px rgba(20,120,190,.55), 0 0 0 1px color-mix(in srgb, var(--neo-cyan) 30%, transparent) !important;
+}
+html body .cq-room-game-card:active, html body .cq-room-card:active{transform:translateY(-2px) scale(.998)}
+
+/* buttons */
+html body .cq-room-primary, html body .btn-primary, html body .cq-room-cta,
+html body .cq-geolab-cta, html body .btn-auth{
+  position:relative; overflow:hidden; border-radius:999px !important;
+  /* keep white label text at >=4.5:1 contrast: indigo -> violet, cyan is used for glow only */
+  background-image:linear-gradient(120deg, #4f46e5, #7c3aed) !important;
+  color:#fff !important; border:0 !important;
+  box-shadow:0 18px 44px -22px rgba(124,58,237,.85), 0 1px 0 rgba(255,255,255,.26) inset !important;
+  letter-spacing:.01em;
+  transition:transform .25s var(--ease-out, cubic-bezier(.16,1,.3,1)), box-shadow .25s, filter .25s;
+}
+html body .cq-room-primary:hover, html body .btn-primary:hover, html body .cq-room-cta:hover,
+html body .cq-geolab-cta:hover, html body .btn-auth:hover{transform:translateY(-1px); filter:brightness(1.06)}
+html body .cq-room-primary:active, html body .btn-primary:active{transform:translateY(1px) scale(.985)}
+html body .cq-room-primary::after, html body .btn-primary::after, html body .btn-auth::after{
+  content:""; position:absolute; top:0; bottom:0; width:38%; left:-60%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.42), transparent);
+  transform:skewX(-18deg); animation:neo-sheen 5.5s ease-in-out infinite;
+}
+@keyframes neo-sheen{0%,62%{left:-60%}78%,100%{left:130%}}
+html body .cq-room-secondary, html body .btn-ghost, html body .btn-soft{
+  border-radius:999px !important; border:1px solid var(--neo-hair) !important;
+  background:color-mix(in srgb, var(--indigo) 10%, transparent) !important;
+  transition:background .25s, border-color .25s, transform .25s;
+}
+html body .cq-room-secondary:hover, html body .btn-ghost:hover, html body .btn-soft:hover{
+  background:color-mix(in srgb, var(--indigo) 20%, transparent) !important; transform:translateY(-1px);
+}
+
+/* pills / difficulty chips / counters */
+html body .pill, html body .cq-room-difficulty, html body .cq-tag, html body .ac-pill{
+  border-radius:999px !important; border:1px solid var(--neo-hair) !important;
+  background:color-mix(in srgb, var(--neo-cyan) 10%, transparent) !important;
+  font-size:.68rem !important;
+}
+
+/* section headers: accent rail + gradient rule */
+html body .cq-room-section-title{position:relative; padding-inline-start:16px}
+html body .cq-room-section-title::before{
+  content:""; position:absolute; inset-inline-start:0; top:.15em; bottom:.15em; width:3px; border-radius:3px;
+  background:linear-gradient(180deg, var(--neo-cyan), var(--indigo)); box-shadow:0 0 18px color-mix(in srgb, var(--neo-cyan) 60%, transparent);
+}
+html body .cq-room-section-title > div > span{color:var(--neo-cyan) !important}
+
+/* hero */
+html body .cq-room-hero, html body .cq-academy-hero, html body .cq-geolab-hero{
+  position:relative; border-radius:28px !important; overflow:hidden;
+  border:1px solid var(--neo-hair) !important;
+  background:
+    radial-gradient(120% 130% at 12% -10%, color-mix(in srgb, var(--indigo) 42%, transparent), transparent 62%),
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--neo-cyan) 26%, transparent), transparent 60%),
+    var(--neo-glass) !important;
+  box-shadow:0 50px 100px -60px rgba(4,12,28,.95), 0 1px 0 rgba(255,255,255,.08) inset !important;
+}
+html body .cq-room-hero h1 span, html body .cq-geolab-hero-title span{
+  background:linear-gradient(96deg, #ffffff, color-mix(in srgb, var(--neo-cyan) 78%, #ffffff) 52%, color-mix(in srgb, var(--indigo-2) 92%, #ffffff));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+html[data-theme="light"] body .cq-room-hero h1 span, html[data-theme="light"] body .cq-geolab-hero-title span{
+  background:linear-gradient(96deg, #0b1b2e, color-mix(in srgb, var(--indigo) 88%, #0b1b2e));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+html body .cq-room-hero h1{font-size:clamp(1.85rem, 3.4vw, 3rem) !important; line-height:1.12 !important}
+html body .cq-room-hero p{color:var(--neo-dim) !important; max-width:62ch}
+
+/* brand mark glow */
+html body .cq-room-brand .brand-mark, html body .brand .brand-mark{
+  box-shadow:0 14px 34px -16px color-mix(in srgb, var(--neo-cyan) 78%, transparent), 0 0 0 1px rgba(255,255,255,.14) inset !important;
+}
+
+/* navigation */
+html body .ac-nav-btn, html body .nav-item, html body .mode-card{
+  border-radius:16px !important; transition:transform .22s var(--ease-out), background .22s, border-color .22s;
+}
+html body .ac-nav-btn:hover, html body .nav-item:hover{
+  transform:translateX(-3px); background:color-mix(in srgb, var(--indigo) 16%, transparent) !important;
+}
+html[dir="ltr"] body .ac-nav-btn:hover, html[dir="ltr"] body .nav-item:hover{transform:translateX(3px)}
+
+/* focus + selection + scrollbar */
+html body :focus-visible{outline:2px solid var(--neo-cyan) !important; outline-offset:3px; border-radius:10px}
+html body ::selection{background:color-mix(in srgb, var(--neo-cyan) 40%, transparent); color:#fff}
+html body *{scrollbar-color:color-mix(in srgb, var(--indigo) 55%, transparent) transparent; scrollbar-width:thin}
+
+/* motion safety */
+@media (prefers-reduced-motion: reduce){
+  html body::before{animation:none}
+  html body .cq-room-primary::after, html body .btn-primary::after, html body .btn-auth::after{animation:none; display:none}
+  html body .cq-room-game-card, html body .card, html body .cq-room-card{transition:none}
+  html body .cq-room-game-card:hover, html body .card:hover{transform:none}
+}
+@media (max-width:720px){
+  html body{--neo-radius:18px}
+  html body .cq-room-hero{border-radius:22px !important}
+  html body::after{background-size:40px 40px, 40px 40px}
+}
