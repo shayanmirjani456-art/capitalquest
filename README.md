@@ -12,7 +12,13 @@ A single-file, offline geography study app. Flags, map geometry, styles, sounds 
 
 ```
 .
-├── index.html                     the app (single file, ~6.8 MB)
+├── index.html                     the app — single file build (~6.8 MB)
+├── app/                           the app — split build (same code, one file per block)
+│   ├── index.html                 markup only (~60 KB)
+│   ├── css/                       7 stylesheets, in cascade order
+│   └── js/                        26 scripts, in execution order
+├── tools/
+│   └── split.py                   regenerates app/ from index.html
 ├── README.md
 ├── docs/
 │   ├── CHANGELOG.md               what changed, version by version
@@ -29,6 +35,21 @@ A single-file, offline geography study app. Flags, map geometry, styles, sounds 
 ```
 
 The app itself stays one file **on purpose**: it runs from a USB stick, a school PC with no internet, or a browser with no server. `src/` holds the same additions as readable, reviewable files.
+
+## Two builds, one codebase
+
+| Build | Use it when |
+| --- | --- |
+| [`index.html`](index.html) | You need **one file**: USB stick, e-mail, a school PC with no server. Everything (styles, 26 scripts, flags, earth texture) is embedded. |
+| [`app/`](app/index.html) | You want to **read and edit the code**: 7 stylesheets + 26 scripts + markup, each in its own file. Works offline from the folder, no build step. |
+
+`app/` is generated from `index.html`, never hand-edited:
+
+```bash
+python3 tools/split.py     # rewrites app/css, app/js and app/index.html in place
+```
+
+The splitter keeps every `<link>`/`<script src>` at the exact position of the block it replaces, so cascade order, execution order and DOM timing are identical to the single file. Verified: identical behaviour in the browser harness (first-stop, Game Room, Word Forge, 0 console errors).
 
 ## What is inside
 
@@ -86,7 +107,14 @@ npm run async        # mini-game error sweep
 npm run first-stop   # Japan exactly once, then random
 ```
 
-Results on the current build: 26 inline scripts and 7 style blocks parse cleanly, every playable game finishes with **0 console errors**.
+Results on the current build: 26 scripts and 7 style blocks parse cleanly, every playable game finishes with **0 console errors**.
+
+The jsdom scripts (`word`, `async`, `solve`, `persist`) load the **single-file** build only — jsdom does not fetch external `<script src>`. The Playwright scripts (`first-stop`, `deck`, `room`) take either build:
+
+```bash
+cd tests
+CQF=app/index.html node pw_firststop2.js    # same result as the single file
+```
 
 ## Notes
 
