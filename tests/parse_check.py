@@ -1,6 +1,7 @@
 import re, subprocess, tempfile, os, sys
 
-f = 'capitalquest-experimental.html'
+import sys, os
+f = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('CQF', 'index.html')
 s = open(f, encoding='utf-8').read()
 scripts = re.findall(r'<script([^>]*)>(.*?)</script>', s, re.S)
 inline = [(a, b) for a, b in scripts if 'src=' not in a]
